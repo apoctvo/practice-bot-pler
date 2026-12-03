@@ -1,0 +1,21 @@
+name: PracticePvP
+version: 1.0.0
+main: dev.seiken.practicepvp.PracticePvP
+api-version: '1.21'
+depend: [PvpBot]
+softdepend: [PhoenixDuels, SkinsRestorer]
+description: Jembatan GUI antara PPvPBot dan Phoenix Duels Lite
+commands:
+  practice:
+    description: Buka GUI Practice PvP
+    usage: /practice
+    permission: practice.use
+  pbot:
+    description: Admin Practice PvP
+    usage: /pbot <pos1|pos2|setarea|setspawn|reload>
+    permission: practice.admin
+permissions:
+  practice.use:
+    default: true
+  practice.admin:
+    default: op

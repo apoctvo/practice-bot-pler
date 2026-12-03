@@ -1,0 +1,134 @@
+# ===== Practice PvP =====
+# Placeholder command: {bot} {player} {skin} {kit} {faction} {tier}
+# Command tanpa "/" di depan.
+
+commands:
+  # dijalankan console
+  spawn: "pvpbot spawn {bot}"
+  remove: "pvpbot remove {bot}"
+  pause: "pvpbot pause {bot}"
+  resume: "pvpbot resume {bot}"
+  attack: "pvpbot attack {bot} {player}"
+  kit-give: "pvpbot kit give {bot} {kit}"
+  skin-set: "skin set {bot} {skin}"
+  skin-refresh: ""            # contoh: "sr applyskin {bot}" (kosongkan kalau nggak perlu)
+  faction-create: "pvpbot faction create {faction}"
+  faction-join: "pvpbot faction join {faction} {bot}"
+  faction-set: "pvpbot faction set {faction} {key} {value}"
+  # dijalankan pemain / bot
+  challenge: "duel {bot}"              # dijalankan pemain
+  accept: "duels accept {player}"      # dijalankan bot
+
+duel:
+  invite-timeout-seconds: 60     # bot dihapus kalau nggak ada duel dalam waktu ini
+  attack-delay-ticks: 100        # jeda dari duel mulai (teleport) sampai bot nyerang
+  max-duration-minutes: 15       # timeout pengaman duel
+  remove-delay-ticks: 60         # jeda dari ada yang mati sampai bot dihapus
+  cooldown-seconds: 3
+
+ffa:
+  max-bots-per-player: 0         # 0 = tanpa batas (cuma buat Spawn Bot FFA)
+  lifetime-min-minutes: 30       # bot FFA dihapus otomatis di antara min dan max
+  lifetime-max-minutes: 60
+
+spawn-scatter: 2.0               # sebaran posisi spawn (blok)
+setup-factions: true             # bikin faction per tier + setelan saat server nyala
+debug: false
+
+# Daftar kit PPvPBot buat menu kit Spawn Bot FFA. Kosong = langkah kit dilewati.
+kits: []
+
+# Area diatur lewat /pbot pos1, /pbot pos2, /pbot setarea <ffa|spawn>
+# Titik spawn duel diatur lewat /pbot setspawn duel
+areas: {}
+spawn-points: {}
+
+# Satu identitas per tier. name maksimal 14 karakter (nomor ditambah otomatis: Kuro, Kuro2, ...).
+# skin = nama skin custom di SkinsRestorer (dibuat sekali lewat /sr createcustom).
+# settings = nilai tuning per tier, dikirim ke faction PPvPBot. NILAI INI TITIK AWAL:
+# cek nama dan satuan setting lewat /pvpbot settings, lalu sesuaikan.
+tiers:
+  LT3:
+    name: Kuro
+    skin: bot_lt3
+    icon: WOODEN_SWORD
+    display: "&7LT3"
+    lore: ["&8Paling gampang"]
+    settings: { miss-chance: 0.45, mistake-chance: 0.35, reaction-ticks: 12, turn-speed: 6 }
+  LT2:
+    name: Aka
+    skin: bot_lt2
+    icon: STONE_SWORD
+    display: "&aLT2"
+    lore: ["&8Gampang"]
+    settings: { miss-chance: 0.35, mistake-chance: 0.28, reaction-ticks: 10, turn-speed: 8 }
+  LT1:
+    name: Ao
+    skin: bot_lt1
+    icon: IRON_SWORD
+    display: "&2LT1"
+    lore: ["&8Lumayan"]
+    settings: { miss-chance: 0.28, mistake-chance: 0.20, reaction-ticks: 8, turn-speed: 10 }
+  HT3:
+    name: Midori
+    skin: bot_ht3
+    icon: DIAMOND_SWORD
+    display: "&eHT3"
+    lore: ["&8Menengah"]
+    settings: { miss-chance: 0.20, mistake-chance: 0.15, reaction-ticks: 6, turn-speed: 14 }
+  HT2:
+    name: Kiiro
+    skin: bot_ht2
+    icon: NETHERITE_SWORD
+    display: "&6HT2"
+    lore: ["&8Susah"]
+    settings: { miss-chance: 0.12, mistake-chance: 0.10, reaction-ticks: 5, turn-speed: 18 }
+  HT1:
+    name: Murasaki
+    skin: bot_ht1
+    icon: MACE
+    display: "&cHT1"
+    lore: ["&8Sangat susah"]
+    settings: { miss-chance: 0.06, mistake-chance: 0.05, reaction-ticks: 3, turn-speed: 24 }
+  TT1:
+    name: Hikari
+    skin: bot_tt1
+    icon: NETHER_STAR
+    display: "&dTT1"
+    lore: ["&8Tertinggi"]
+    settings: { miss-chance: 0.02, mistake-chance: 0.02, reaction-ticks: 2, turn-speed: 40 }
+
+messages:
+  prefix: "&8[&bPractice&8] &7"
+  no-perm: "Kamu nggak punya izin."
+  usage: "/pbot <pos1|pos2|setarea ffa|spawn|setspawn duel|reload>"
+  no-tiers: "&cTier belum diatur di config."
+  title-duel: "&8Practice PvP · Duel"
+  title-ffa: "&8Practice PvP"
+  title-tier: "&8Pilih Tier"
+  title-kit: "&8Pilih Kit"
+  title-behavior: "&8Pilih Perilaku"
+  title-remove: "&8Hapus Bot"
+  click-select: "&eKlik untuk memilih"
+  btn-spawn: "&aSpawn Bot"
+  btn-remove: "&cRemove Bot"
+  btn-remove-all: "&4Hapus semua"
+  btn-nokit: "&7Tanpa kit"
+  btn-passive: "&bPassive"
+  btn-aggressive: "&cAggressive"
+  spawn-failed: "&cBot gagal muncul. Cek command spawn di config."
+  not-in-ffa: "&cSpawn Bot cuma bisa di area FFA."
+  in-spawn-zone: "&cNggak bisa spawn bot di zona spawn."
+  limit: "&cBatas bot kamu {max}. Hapus bot lama dulu."
+  duel-active: "&cKamu masih punya duel bot yang jalan."
+  cooldown: "&cTunggu {s} detik lagi."
+  invite-timeout: "&cDuel nggak dimulai, bot dihapus."
+  spawned: "&aBot {bot} muncul. Dihapus otomatis dalam {minutes} menit."
+  no-bots: "&cKamu nggak punya bot aktif."
+  reloaded: "Config dimuat ulang."
+  pos-set: "Posisi {n} disimpan."
+  need-pos: "&cSet /pbot pos1 dan /pbot pos2 di world yang sama dulu."
+  area-set: "Area {name} disimpan."
+  spawn-set: "Titik spawn duel disimpan."
+  bot-prefix: "&7[Bot] "
+  bot-suffix: " &8[&e{tier}&8|&e{n}&8]"
